@@ -5,8 +5,9 @@ alwaysApply: true
 
 # Assignment workflow
 
-- Read `Assignment - BE.pdf`, `AGENTS.md`, and `specs/constitution.md` before feature work.
+- Read `Assignment - BE.pdf`, `AGENTS.md`, `specs/constitution.md`, and `docs/requirements/README.md` before feature work.
 - Continue from existing specs and incomplete tasks. Do not rebuild the workspace scaffold.
+- Each coverage file belongs to one source requirement file. New requirement files get a new coverage ID, received date, and insert-after point.
 - Implement NestJS backend work only. Frontend is out of scope.
 - After endpoint changes, update README CURL commands with full URL, headers, and payload.
 - Keep `docs/diagrams/` aligned with the two-service architecture.

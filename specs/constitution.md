@@ -33,6 +33,6 @@ The system must run on a local computer with documented steps. Docker Compose pr
 
 ## Governance
 
-This constitution overrides convenience shortcuts. Specs, plans, and tasks live under `specs/`. Implementation that conflicts with the constitution must update the constitution first. Later sessions continue from the current spec status instead of restarting the assignment.
+This constitution overrides convenience shortcuts. Specs, plans, and tasks live under `specs/`. Each source requirement file has its own coverage record under `docs/requirements/`, including received date, insert-after point, and implementation order. Implementation that conflicts with the constitution must update the constitution first. Later sessions continue from the current spec status instead of restarting the assignment.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28
+**Version**: 1.0.2 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28

@@ -4,6 +4,9 @@
 **Status**: Specified
 **Priority**: Bonus, for later scaling
 **Input**: Client should receive an import session id immediately. Background work inserts rows. Later a message broker or cron job can replace the worker without changing the public API.
+**Coverage ID**: `001-assignment-be`
+**Source file**: `Assignment - BE.pdf`
+**Insert after**: `003-jwt-authorization`
 
 ## User Scenarios & Testing
 

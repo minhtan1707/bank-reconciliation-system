@@ -4,6 +4,9 @@
 **Status**: Specified
 **Priority**: Bonus, supports import session management
 **Input**: Save uploaded import files through a separate storage feature so local disk can later be replaced by AWS S3 or Google Cloud Storage.
+**Coverage ID**: `001-assignment-be`
+**Source file**: `Assignment - BE.pdf`
+**Insert after**: `004-import-session-management`
 
 ## User Scenarios & Testing
 

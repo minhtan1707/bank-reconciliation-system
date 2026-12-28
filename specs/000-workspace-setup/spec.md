@@ -3,6 +3,9 @@
 **Created**: 2026-12-28
 **Status**: Complete
 **Input**: Prepare a local NestJS + PostgreSQL + Docker workspace for the Bank Reconciliation assignment.
+**Coverage ID**: `001-assignment-be`
+**Source file**: `Assignment - BE.pdf`
+**Insert after**: start of project
 
 ## User Scenarios & Testing
 

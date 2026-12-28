@@ -7,6 +7,9 @@
 **Status**: Draft
 
 **Input**: [Assignment requirement or user request]
+**Coverage ID**: `[00N-requirement-name]`
+**Source file**: `[path/to/requirement-file]`
+**Insert after**: `[specs/00N-previous-feature or T00N]`
 
 ## User Scenarios & Testing
 

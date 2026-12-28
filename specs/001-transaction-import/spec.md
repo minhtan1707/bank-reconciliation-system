@@ -3,6 +3,9 @@
 **Created**: 2026-12-28
 **Status**: Specified
 **Input**: Assignment - BE.pdf
+**Coverage ID**: `001-assignment-be`
+**Source file**: `Assignment - BE.pdf`
+**Insert after**: `000-workspace-setup`
 
 ## User Scenarios & Testing
 

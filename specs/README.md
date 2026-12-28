@@ -4,14 +4,28 @@ This repository uses a spec-driven workflow so later Cursor sessions can continu
 
 ## Workflow
 
-1. Read `specs/constitution.md` and `Assignment - BE.pdf`.
-2. Create or update a feature folder from `specs/templates/`.
-3. Write `spec.md` (what and why).
-4. Write `plan.md` (how).
-5. Write `tasks.md` (ordered work).
-6. Implement only tasks that are in the current spec.
-7. Update README CURL commands and diagrams when contracts change.
-8. Mark tasks complete and record leftover work.
+1. Read `specs/constitution.md` and `docs/requirements/README.md`.
+2. Open the coverage file for the source requirement being implemented.
+3. Create or update a feature folder from `specs/templates/`.
+4. Write `spec.md` (what and why). Record the coverage ID and source file.
+5. Write `plan.md` (how).
+6. Write `tasks.md` (ordered work).
+7. Implement only tasks that are in the current spec.
+8. Update README CURL commands and diagrams when contracts change.
+9. Mark tasks complete and record leftover work.
+
+## Requirement intakes
+
+Coverage is not global. Each source file gets its own coverage ID in `docs/requirements/`.
+
+When a new PDF or ticket arrives:
+
+1. Record the received date and the current project state.
+2. Set **Insert after** to the spec or task that is current at intake.
+3. Create new numbered specs for that source only.
+4. Write the implementation order for those new specs.
+
+Current intake index: [docs/requirements/README.md](../docs/requirements/README.md)
 
 ## Feature folders
 

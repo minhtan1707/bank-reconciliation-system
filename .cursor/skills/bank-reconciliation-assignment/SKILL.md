@@ -9,7 +9,7 @@ description: >-
 
 # Bank Reconciliation Assignment
 
-Read `Assignment - BE.pdf` and `docs/assignment-requirements.md` before changing behavior.
+Read `Assignment - BE.pdf`, `docs/requirements/README.md`, and `docs/assignment-requirements.md` before changing behavior.
 
 ## Required outcome
 

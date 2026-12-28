@@ -11,3 +11,4 @@ alwaysApply: false
 - `tasks.md` lists ordered work with file paths.
 - Mark unclear requirements as `NEEDS CLARIFICATION`.
 - Keep assignment requirements traceable to `Assignment - BE.pdf`.
+- Each coverage file belongs to one source requirement file, with received date, insert-after point, and implementation order.

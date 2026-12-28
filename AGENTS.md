@@ -5,10 +5,11 @@ Backend assignment workspace for Bank ABC transaction import.
 ## Read first
 
 1. `Assignment - BE.pdf`
-2. `docs/assignment-requirements.md`
-3. `specs/constitution.md`
-4. `specs/README.md`
-5. `.cursor/skills/bank-reconciliation-assignment/SKILL.md`
+2. `docs/requirements/README.md`
+3. `docs/assignment-requirements.md`
+4. `specs/constitution.md`
+5. `specs/README.md`
+6. `.cursor/skills/bank-reconciliation-assignment/SKILL.md`
 
 ## Stack
 
