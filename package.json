@@ -1,0 +1,100 @@
+{
+  "name": "bank-reconciliation-system",
+  "version": "0.1.0",
+  "description": "Bank ABC Bank Reconciliation System backend assignment",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "nest build import-service && nest build transaction-service",
+    "build:import-service": "nest build import-service",
+    "build:transaction-service": "nest build transaction-service",
+    "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\" \"test/**/*.ts\"",
+    "start:import-service": "nest start import-service",
+    "start:transaction-service": "nest start transaction-service",
+    "start:dev:import-service": "nest start import-service --watch",
+    "start:dev:transaction-service": "nest start transaction-service --watch",
+    "start:prod:import-service": "node dist/apps/import-service/main",
+    "start:prod:transaction-service": "node dist/apps/transaction-service/main",
+    "lint": "oxlint apps/ libs/",
+    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest",
+    "test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "test:cov": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --coverage",
+    "test:e2e": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --config ./jest-e2e.config.ts",
+    "database": "docker compose up -d postgres",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "@nestjs/axios": "^12.0.3",
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/config": "^12.1.2",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/jwt": "^12.0.6",
+    "@nestjs/passport": "^12.0.3",
+    "@nestjs/platform-express": "^12.7.6",
+    "@nestjs/swagger": "^12.2.0",
+    "@nestjs/terminus": "^12.2.1",
+    "@nestjs/typeorm": "^12.0.4",
+    "axios": "^1.9.0",
+    "bcrypt": "^6.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "csv-parse": "^7.0.3",
+    "exceljs": "^4.4.0",
+    "multer": "^2.5.0",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typeorm": "^1.1.4"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.1.0",
+    "@nestjs/schematics": "^12.1.0",
+    "@nestjs/testing": "^12.7.6",
+    "@rspack/core": "^2.3.7",
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.16.0",
+    "@types/passport-jwt": "^4.0.2",
+    "@types/supertest": "^7.2.1",
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "source-map-support": "^0.5.21",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.16",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "~6.0.3",
+    "webpack-node-externals": "^3.0.0"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": ".",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.ts$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "apps/**/*.ts",
+      "libs/**/*.ts"
+    ],
+    "coverageDirectory": "./coverage",
+    "testEnvironment": "node",
+    "moduleNameMapper": {
+      "^@app/shared(|/.*)$": "<rootDir>/libs/shared/src/$1"
+    }
+  }
+}

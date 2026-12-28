@@ -1,0 +1,13 @@
+---
+description: Spec-driven feature workflow
+globs: specs/**/*.md
+alwaysApply: false
+---
+
+# Spec-driven files
+
+- `spec.md` describes what and why, not the NestJS implementation.
+- `plan.md` describes services, data, and contracts.
+- `tasks.md` lists ordered work with file paths.
+- Mark unclear requirements as `NEEDS CLARIFICATION`.
+- Keep assignment requirements traceable to `Assignment - BE.pdf`.

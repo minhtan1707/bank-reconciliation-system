@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:19-alpine
+    container_name: bank-reconciliation-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-reconciliation}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reconciliation}
+      POSTGRES_DB: ${POSTGRES_DB:-bank_reconciliation}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-reconciliation} -d ${POSTGRES_DB:-bank_reconciliation}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  transaction-service:
+    build:
+      context: .
+      dockerfile: apps/transaction-service/Dockerfile
+    container_name: bank-reconciliation-transaction-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      TRANSACTION_SERVICE_PORT: 3001
+    ports:
+      - "${TRANSACTION_SERVICE_PORT:-3001}:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  import-service:
+    build:
+      context: .
+      dockerfile: apps/import-service/Dockerfile
+    container_name: bank-reconciliation-import-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      IMPORT_SERVICE_PORT: 3000
+      TRANSACTION_SERVICE_BASE_URL: http://transaction-service:3001
+    ports:
+      - "${IMPORT_SERVICE_PORT:-3000}:3000"
+    depends_on:
+      - transaction-service
+
+volumes:
+  postgres_data:

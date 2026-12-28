@@ -1,0 +1,15 @@
+---
+description: NestJS, TypeScript, and file naming conventions
+globs: **/*.ts
+alwaysApply: false
+---
+
+# NestJS conventions
+
+- kebab-case files, PascalCase classes, camelCase members
+- One export per file
+- JSDoc on public classes and methods
+- Explicit types; avoid `any`
+- Controllers stay thin; services own business logic
+- Validate inputs with class-validator DTOs
+- Jest tests follow Arrange-Act-Assert
