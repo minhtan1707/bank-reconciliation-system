@@ -6,3 +6,4 @@
 - [ ] T004 Send import batches from import-service to transaction-service
 - [ ] T005 Add retry and timeout handling for internal HTTP calls
 - [ ] T006 Document inter-service CURL and sequence in README diagrams
+- [ ] T007 Confirm a fresh start leaves the empty `transactions` table ready for batch writes

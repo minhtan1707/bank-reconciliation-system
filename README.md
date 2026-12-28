@@ -78,6 +78,10 @@ npm run start:dev:transaction-service
 npm run start:dev:import-service
 ```
 
+A fresh start, including a new Docker volume, creates the required SQL tables. Those tables start empty. Rows are created when the application runs or when tests execute.
+
+
+
 5. Run tests on Node.js 24.9 or later:
 
 ```bash

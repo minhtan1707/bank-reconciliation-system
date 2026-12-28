@@ -34,6 +34,7 @@
 
 - **FR-001**: System MUST [capability]
 - **FR-002**: System MUST [capability]
+- **FR-00N**: A fresh start, including a new Docker volume or image, MUST create every SQL table this feature needs. Schema setup MUST NOT insert test or sample business data.
 
 ### Key Entities
 

@@ -24,6 +24,7 @@ Accept the upload, persist an import session, return `import_id` immediately, an
 - [x] Public API stays on import-service
 - [x] Persistence stays on transaction-service
 - [x] 1M+ row constraint still requires streaming in the worker
+- [ ] Fresh start creates an empty `import_sessions` table
 - [ ] README CURL updated after implementation
 
 ## Project Structure
@@ -37,20 +38,21 @@ apps/import-service/src/import/
 
 ## Approach
 
-1. Validate JWT and receive the multipart file.
-2. Save the file through the file-storage feature.
-3. Insert an `import_sessions` row with status `accepted`.
-4. Return `import_id` immediately.
-5. Start background work for that `import_id`.
-6. Worker streams, validates, and posts batches.
-7. Worker updates session counts and final status.
-8. Client polls `GET /api/v1/imports/{import_id}`.
-9. On batch failure, retry the same batch with idempotent inserts.
-10. On service restart, reload `accepted` or `processing` sessions and continue from the saved file.
+1. On fresh start, create the `import_sessions` table and leave it empty until import or tests write rows.
+2. Validate JWT and receive the multipart file.
+3. Save the file through the file-storage feature.
+4. Insert an `import_sessions` row with status `accepted`.
+5. Return `import_id` immediately.
+6. Start background work for that `import_id`.
+7. Worker streams, validates, and posts batches.
+8. Worker updates session counts and final status.
+9. Client polls `GET /api/v1/imports/{import_id}`.
+10. On batch failure, retry the same batch with idempotent inserts.
+11. On service restart, reload `accepted` or `processing` sessions and continue from the saved file.
 
 ## Later scaling path
 
-Keep steps 1-4 and 8 unchanged. Replace only step 5-7:
+Keep steps 1-5 and 9 unchanged. Replace only steps 6-8:
 
 - in-process worker now
 - cron job later for slow reconciliation

@@ -17,6 +17,7 @@ This file records planning coverage. Implementation of import, JWT, sessions, an
 | Component and infrastructure diagrams | `docs/diagrams/` | Done for current design |
 | README principles, structure, local run, CURL | `README.md` | Live health CURL done; import CURL planned |
 | Local run | README + Docker Compose | Services run; Docker Desktop still needed for PostgreSQL |
+| Fresh start creates SQL tables | Planned in constitution and specs `001`, `003`, `004` | Not implemented |
 | Unit tests recommended | Health tests exist; import tests planned | Partial |
 | Backend only, no frontend | Confirmed | Confirmed |
 

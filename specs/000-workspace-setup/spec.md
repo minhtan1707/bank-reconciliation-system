@@ -23,6 +23,7 @@ The engineer can open the repository, install dependencies, start both NestJS se
 - **FR-002**: Repository MUST contain Docker Compose for PostgreSQL.
 - **FR-003**: Repository MUST contain Cursor skills, rules, and spec templates.
 - **FR-004**: README MUST follow the assignment README sections.
+- **FR-005**: A fresh start, including a new Docker volume, MUST start PostgreSQL. Feature specs own creation of their SQL tables. Schema setup MUST NOT insert test or sample business data.
 
 ## Success Criteria
 

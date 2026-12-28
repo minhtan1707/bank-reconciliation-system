@@ -22,8 +22,11 @@
 - **FR-001**: The solution MUST include at least two backend HTTP services.
 - **FR-002**: The services MUST communicate with each other.
 - **FR-003**: Import persistence MUST go through transaction-service, not a shared in-process repository.
+- **FR-004**: A fresh start MUST leave transaction-service able to persist batches because the `transactions` table from `specs/001-transaction-import` already exists.
+- **FR-005**: Inter-service setup MUST NOT insert sample or test transaction rows.
 
 ## Success Criteria
 
 - **SC-001**: Downstream health CURL succeeds when both services run.
 - **SC-002**: Diagrams show the HTTP call between services.
+- **SC-003**: After a fresh start, batch persistence can write to an existing empty `transactions` table.

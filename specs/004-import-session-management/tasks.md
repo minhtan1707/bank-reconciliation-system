@@ -5,6 +5,7 @@
 ## Phase 1: Session table and APIs
 
 - [ ] T001 Create `import_sessions` entity and migration
+- [ ] T015 On fresh start, create the empty `import_sessions` table and do not insert sample rows
 - [ ] T002 Save uploaded file through `specs/005-file-storage` before returning the accept response
 - [ ] T003 Create session on `POST /api/v1/imports` and return `import_id` immediately
 - [ ] T004 Add `GET /api/v1/imports/{import_id}` for status polling

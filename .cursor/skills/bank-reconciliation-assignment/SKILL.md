@@ -41,6 +41,8 @@ Do not persist import rows inside `import-service`. Send batches to `transaction
 5. Auth is a separate task in `specs/003-jwt-authorization`. Clients log in, receive a JWT, then send `Authorization: Bearer <token>` on import.
 6. After API changes, update README CURL commands with full URL, headers, and payload.
 7. Keep diagrams in `docs/diagrams/` aligned with the running architecture.
+8. A fresh start, including a new Docker volume or image, must create every required SQL table. Do not insert test or sample business data during schema setup.
+9. Commit messages must not include collaboration, co-author, or attribution lines for Grok, Cursor, or any other assistant. The commit message describes only the project change.
 
 ## Sample row
 

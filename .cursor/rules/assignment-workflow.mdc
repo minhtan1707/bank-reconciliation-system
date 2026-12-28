@@ -11,3 +11,4 @@ alwaysApply: true
 - After endpoint changes, update README CURL commands with full URL, headers, and payload.
 - Keep `docs/diagrams/` aligned with the two-service architecture.
 - External HTTP JSON uses snake_case. Internal TypeScript uses camelCase.
+- Commit messages must not include collaboration, co-author, or attribution lines for Grok, Cursor, or any other assistant. The commit message describes only the project change.

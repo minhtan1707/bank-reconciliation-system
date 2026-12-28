@@ -22,6 +22,7 @@ Create a storage feature with save/open operations. Start with a local disk adap
 - [x] Spec exists
 - [x] Feature is separate from session and import APIs
 - [x] Local run remains possible with disk storage
+- [ ] Fresh start creates the local storage directory with no sample files
 - [ ] Tests added after implementation
 
 ## Project Structure
@@ -39,10 +40,11 @@ apps/import-service/src/file-storage/
 ## Approach
 
 1. Define storage operations: save stream, open stream, delete if needed.
-2. Implement `LocalDiskFileStorage` writing under `uploads/`.
-3. Inject the storage interface into import-session and the background worker.
-4. Persist `storage_key` on `import_sessions`.
-5. Later add `S3FileStorage` or `GcsFileStorage` and switch by config.
+2. On fresh start, create the local `uploads/` directory with no sample files.
+3. Implement `LocalDiskFileStorage` writing under `uploads/`.
+4. Inject the storage interface into import-session and the background worker.
+5. Persist `storage_key` on `import_sessions`.
+6. Later add `S3FileStorage` or `GcsFileStorage` and switch by config.
 
 ## Complexity Tracking
 

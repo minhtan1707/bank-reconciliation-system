@@ -21,7 +21,7 @@ Import of 1 million+ rows must stream and batch. The API must not load the entir
 Import is treated as a protected back-office operation. Clients log in and receive a JWT before import. Secrets stay in environment variables. Internal service calls use a dedicated token, not the public client JWT.
 
 ### VII. Local Reproducibility
-The system must run on a local computer with documented steps. Docker Compose provides PostgreSQL 19. Unit tests are required for public service methods. README CURL commands must match the running API.
+The system must run on a local computer with documented steps. Docker Compose provides PostgreSQL 19. A fresh start, including a new Docker volume or image, MUST create every required SQL table before the APIs are used. Schema setup MUST NOT insert test or sample business data. Application rows are created when the code runs or when tests execute. Unit tests are required for public service methods. README CURL commands must match the running API.
 
 ## Technical Constraints
 
@@ -35,4 +35,4 @@ The system must run on a local computer with documented steps. Docker Compose pr
 
 This constitution overrides convenience shortcuts. Specs, plans, and tasks live under `specs/`. Implementation that conflicts with the constitution must update the constitution first. Later sessions continue from the current spec status instead of restarting the assignment.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28
+**Version**: 1.0.1 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28

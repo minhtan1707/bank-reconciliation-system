@@ -42,6 +42,8 @@ Import and session logic call the storage feature. They do not depend on local d
 - **FR-003**: The first adapter MUST store files on local disk for local run.
 - **FR-004**: Session records MUST store a storage key, not a vendor-specific URL as the only identifier.
 - **FR-005**: A later adapter MAY use AWS S3 or Google Cloud Storage without changing public import APIs.
+- **FR-006**: File storage MUST NOT require a SQL table of its own. Session metadata stays on `import_sessions` from `specs/004-import-session-management`.
+- **FR-007**: A fresh start MUST create the local storage directory used by the first adapter. Schema setup MUST NOT insert sample files or test storage rows.
 
 ### Key Entities
 
@@ -51,6 +53,7 @@ Import and session logic call the storage feature. They do not depend on local d
 
 - **SC-001**: Import can save and reopen a file through the storage feature.
 - **SC-002**: Replacing local disk with S3 or GCS does not require changing session or status APIs.
+- **SC-003**: After a fresh start, the local storage directory exists and contains no sample upload files.
 
 ## Assumptions
 

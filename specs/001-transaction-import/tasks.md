@@ -6,6 +6,7 @@
 
 - [ ] T001 Start PostgreSQL with Docker Compose and wire `DatabaseModule`
 - [ ] T002 Create transaction entity and migration in `apps/transaction-service`
+- [ ] T014 On fresh start, create the empty `transactions` table and do not insert sample rows
 - [ ] T003 Add internal batch-create API on transaction-service
 
 ## Phase 2: Import API

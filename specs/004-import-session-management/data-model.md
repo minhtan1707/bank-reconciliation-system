@@ -1,5 +1,9 @@
 # Data Model: Import Session Management
 
+## Fresh start
+
+A new Docker volume or image MUST create `import_sessions` and `transactions`. Both tables start empty. Rows are created by import or by tests.
+
 ## Entities
 
 ### ImportSession

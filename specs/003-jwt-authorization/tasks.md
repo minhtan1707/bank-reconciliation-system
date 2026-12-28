@@ -5,7 +5,7 @@
 ## Phase 1: Login
 
 - [ ] T001 Create auth module, login DTO, and user verification in `apps/import-service/src/auth`
-- [ ] T002 Hash and seed one local back-office user
+- [ ] T002 Create the `users` table on fresh start, then create the local back-office login account at application startup when the table is empty
 - [ ] T003 Implement `POST /api/v1/auth/login` that returns a JWT
 
 ## Phase 2: Protect import

@@ -29,7 +29,18 @@ Inserting, retries, and later reconciliation run behind the session. The client 
 1. **Given** an accepted import, **When** background processing runs, **Then** each valid row becomes one transaction record.
 2. **Given** a later worker change such as Kafka, pub/sub, or cron, **When** the client uses the same APIs, **Then** request and response contracts stay the same.
 
-### User Story 3 - Retry and recover after errors or restart (Priority: P1)
+### User Story 3 - Fresh start creates the import_sessions table (Priority: P1)
+
+A clean checkout or a new Docker volume must create the `import_sessions` table before import is used. The table starts empty. Session rows appear only when a client uploads a file or a test creates a session.
+
+**Independent Test**: Start PostgreSQL from a new volume, start the services, and confirm the `import_sessions` table exists with zero rows.
+
+**Acceptance Scenarios**:
+
+1. **Given** a new Docker volume, **When** the project starts, **Then** the `import_sessions` table exists.
+2. **Given** that fresh start, **When** no import has run, **Then** the `import_sessions` table contains no sample or test rows.
+
+### User Story 4 - Retry and recover after errors or restart (Priority: P1)
 
 If a batch fails or a service stops, the session remains queryable. Background work can retry without changing the public APIs.
 
@@ -58,6 +69,8 @@ If a batch fails or a service stops, the session remains queryable. Background w
 - **FR-007**: Session status MUST survive process restart because it is stored in PostgreSQL.
 - **FR-008**: Failed batch inserts MUST be retryable without creating duplicate transaction rows.
 - **FR-009**: Unrecoverable processing errors MUST mark the session `failed` so the client can read that state.
+- **FR-010**: A fresh start, including a new Docker volume or image, MUST create the `import_sessions` table.
+- **FR-011**: Schema setup MUST NOT insert sample or test session rows. Session data MUST be created by import or by tests.
 
 ### Key Entities
 
@@ -69,6 +82,7 @@ If a batch fails or a service stops, the session remains queryable. Background w
 - **SC-001**: Import HTTP response returns before all rows are inserted.
 - **SC-002**: Client can poll one `import_id` until `completed` or `failed`.
 - **SC-003**: README documents both the accept CURL and the status CURL.
+- **SC-004**: After a fresh start, the `import_sessions` table exists and is empty until import or tests write rows.
 
 ## Assumptions
 

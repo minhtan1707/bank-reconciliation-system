@@ -26,6 +26,7 @@ Backend assignment workspace for Bank ABC transaction import.
 - Demonstrate HTTP communication between the two services.
 - Keep README CURL commands complete and current.
 - Do not connect or publish to GitHub unless the user asks.
+- Commit messages must not include collaboration, co-author, or attribution lines for Grok, Cursor, or any other assistant. The commit message describes only the project change.
 
 ## Local commands
 

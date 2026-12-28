@@ -10,7 +10,7 @@ Add login and JWT verification on `import-service`. Keep this work separate from
 
 **Language/Version**: TypeScript / Node.js 22+
 **Primary Dependencies**: NestJS 12, JWT
-**Storage**: PostgreSQL for the back-office user, or a seeded local user if that is enough
+**Storage**: PostgreSQL `users` table. Fresh start creates the table. Application startup creates the local login account when the table is empty.
 **Testing**: Jest
 **Target Platform**: Local
 **Project Type**: Backend web service
@@ -22,6 +22,7 @@ Add login and JWT verification on `import-service`. Keep this work separate from
 - [x] Spec exists
 - [x] Public client JWT stays on import-service
 - [x] Internal calls use a separate service token
+- [ ] Fresh start creates the `users` table without SQL test fixtures
 - [ ] README CURL updated after implementation
 
 ## Project Structure
@@ -34,8 +35,9 @@ apps/import-service/src/auth/
 
 ## Approach
 
-1. Seed one local back-office user.
-2. `POST /api/v1/auth/login` verifies credentials and returns a JWT.
-3. Protect import routes with a JWT guard.
-4. Leave `/api/v1/health` public.
-5. Keep service-to-service auth on `INTERNAL_SERVICE_TOKEN`.
+1. On fresh start, create the `users` table and leave it without SQL test fixtures.
+2. When import-service starts and `users` is empty, create the local back-office login account.
+3. `POST /api/v1/auth/login` verifies credentials and returns a JWT.
+4. Protect import routes with a JWT guard.
+5. Leave `/api/v1/health` public.
+6. Keep service-to-service auth on `INTERNAL_SERVICE_TOKEN`.
