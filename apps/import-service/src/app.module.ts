@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
 import { DownstreamModule } from './downstream/downstream.module';
 import { HealthModule } from './health/health.module';
 
@@ -14,6 +15,7 @@ import { HealthModule } from './health/health.module';
     }),
     HealthModule,
     DownstreamModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
