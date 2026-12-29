@@ -30,4 +30,4 @@ External JSON uses snake_case.
 Authorization: Bearer <jwt>
 ```
 
-These contracts are planned. Implementation happens in a later session.
+These contracts are implemented.

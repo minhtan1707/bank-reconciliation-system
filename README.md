@@ -22,7 +22,8 @@ apps/transaction-service/     Transaction persistence API and PostgreSQL access
 libs/shared/                  Shared constants, DTOs, and path helpers
 specs/                        Constitution, templates, and feature specs
 docs/diagrams/                Component, infrastructure, and sequence diagrams
-samples/transactions.csv      Assignment sample file
+samples/transactions.csv      Assignment sample CSV file
+samples/transactions.xlsx     Assignment sample Excel file
 docker-compose.yml            PostgreSQL 19 and optional service containers
 ```
 
@@ -138,6 +139,27 @@ Expected response when both services are running:
 }
 ```
 
+### Internal batch persistence
+
+This call is used by `import-service`. Direct CURL needs the internal token from `.env`.
+
+```bash
+curl -X POST "http://localhost:3001/api/v1/internal/transactions/batch" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "x-internal-token: change-me-internal-token" \
+  -d "{\"import_id\":\"3f2c0d6e-8a11-4c2b-9d44-1a2b3c4d5e6f\",\"transactions\":[{\"occurred_at\":\"2020-03-21T10:20:11.000Z\",\"content\":\"Any text there\",\"amount\":\"100.000\",\"type\":\"Deposit\",\"source_row_number\":2}]}"
+```
+
+Expected response:
+
+```json
+{
+  "import_id": "3f2c0d6e-8a11-4c2b-9d44-1a2b3c4d5e6f",
+  "inserted_count": 1
+}
+```
+
 ### Login
 
 ```bash
@@ -164,6 +186,15 @@ curl -X POST "http://localhost:3000/api/v1/imports" \
   -H "Accept: application/json" \
   -H "Authorization: Bearer <token>" \
   -F "file=@samples/transactions.csv"
+```
+
+Excel uses the same endpoint:
+
+```bash
+curl -X POST "http://localhost:3000/api/v1/imports" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer <token>" \
+  -F "file=@samples/transactions.xlsx"
 ```
 
 The accept response returns `import_id` immediately:

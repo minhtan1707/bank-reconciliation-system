@@ -24,8 +24,8 @@ Implement streaming Excel/CSV import on `import-service`, persist rows through `
 - [x] Two-service boundary planned
 - [x] snake_case contract planned
 - [x] 1M+ row constraint planned
-- [ ] Fresh start creates an empty `transactions` table
-- [ ] README CURL updated after implementation
+- [x] Fresh start creates an empty `transactions` table
+- [x] README CURL updated after implementation
 
 ## Project Structure
 

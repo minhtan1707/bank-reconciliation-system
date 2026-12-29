@@ -24,8 +24,8 @@ Accept the upload, persist an import session, return `import_id` immediately, an
 - [x] Public API stays on import-service
 - [x] Persistence stays on transaction-service
 - [x] 1M+ row constraint still requires streaming in the worker
-- [ ] Fresh start creates an empty `import_sessions` table
-- [ ] README CURL updated after implementation
+- [x] Fresh start creates an empty `import_sessions` table
+- [x] README CURL updated after implementation
 
 ## Project Structure
 

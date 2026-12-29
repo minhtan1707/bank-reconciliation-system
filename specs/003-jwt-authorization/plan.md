@@ -22,8 +22,8 @@ Add login and JWT verification on `import-service`. Keep this work separate from
 - [x] Spec exists
 - [x] Public client JWT stays on import-service
 - [x] Internal calls use a separate service token
-- [ ] Fresh start creates the `users` table without SQL test fixtures
-- [ ] README CURL updated after implementation
+- [x] Fresh start creates the `users` table without SQL test fixtures
+- [x] README CURL updated after implementation
 
 ## Project Structure
 

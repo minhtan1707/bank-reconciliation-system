@@ -20,7 +20,7 @@ Do not rewrite an older coverage file to absorb the new PDF.
 
 | Coverage ID | Source file | Received | Project state when received | Insert after | Specs created | Implementation order | Status |
 |-------------|-------------|----------|-----------------------------|--------------|---------------|----------------------|--------|
-| `001-assignment-be` | `Assignment - BE.pdf` | 2026-12-28 | empty workspace | start of project | `000` to `005` | `000` -> `001` -> `002` -> `003` -> `004` -> `005` | In progress |
+| `001-assignment-be` | `Assignment - BE.pdf` | 2026-12-28 | empty workspace | start of project | `000` to `005` | `000` -> `001` -> `002` -> `003` -> `004` -> `005` | Complete |
 
 ## Current intake
 

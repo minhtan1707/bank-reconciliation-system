@@ -8,7 +8,7 @@
 **Insert after**: start of project
 **Creates specs**: `000-workspace-setup`, `001-transaction-import`, `002-inter-service-communication`, `003-jwt-authorization`, `004-import-session-management`, `005-file-storage`
 **Implementation order**: `000` -> `001` -> `002` -> `003` -> `004` -> `005`
-**Status**: In progress
+**Status**: Complete
 
 ## Why this intake exists
 
@@ -32,11 +32,11 @@ This coverage belongs only to `Assignment - BE.pdf`. It maps that brief to the f
 | Spec | Status |
 |------|--------|
 | `000-workspace-setup` | Complete |
-| `001-transaction-import` | Specified, not implemented |
-| `002-inter-service-communication` | Partially scaffolded |
-| `003-jwt-authorization` | In progress: T001 complete |
-| `004-import-session-management` | Specified, not implemented |
-| `005-file-storage` | Specified, not implemented |
+| `001-transaction-import` | Complete |
+| `002-inter-service-communication` | Complete |
+| `003-jwt-authorization` | Complete |
+| `004-import-session-management` | Complete |
+| `005-file-storage` | Complete for local disk; S3/GCS later |
 
 ## Out of scope for this source file
 
@@ -47,4 +47,4 @@ This coverage belongs only to `Assignment - BE.pdf`. It maps that brief to the f
 ## Notes
 
 - Implementation follows the numbered spec order unless a later coverage file sets a different insert-after point.
-- `003` T001 was started early. Remaining work still follows `001` -> `002` -> `003` unless you choose otherwise.
+- Local disk storage is implemented. S3 and GCS adapters remain later work.

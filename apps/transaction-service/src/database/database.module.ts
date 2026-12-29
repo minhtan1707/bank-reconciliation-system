@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { CreateTransactionsTableMigration1735430400000 } from './migrations/create-transactions-table.migration';
 
 /**
  * PostgreSQL connection for transaction persistence.
@@ -25,6 +26,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
         ),
         autoLoadEntities: true,
         synchronize: false,
+        migrations: [CreateTransactionsTableMigration1735430400000],
+        migrationsRun: true,
+        migrationsTableName: 'migrations_transaction_service',
       }),
     }),
   ],

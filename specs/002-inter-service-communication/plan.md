@@ -21,9 +21,9 @@ Keep two NestJS HTTP services. `import-service` calls `transaction-service` over
 
 - [x] Two services exist
 - [x] Health communication is scaffolded
-- [ ] Batch persist communication implemented
-- [ ] Internal token protection implemented
-- [ ] Fresh start leaves the empty `transactions` table ready for batch writes
+- [x] Batch persist communication implemented
+- [x] Internal token protection implemented
+- [x] Fresh start leaves the empty `transactions` table ready for batch writes
 
 ## Approach
 

@@ -29,4 +29,4 @@ External JSON uses snake_case.
 }
 ```
 
-These contracts are planned. Immediate accept and later polling are specified in `specs/004-import-session-management`. Implementation happens in a later session.
+These contracts are implemented. Immediate accept and later polling follow `specs/004-import-session-management`.

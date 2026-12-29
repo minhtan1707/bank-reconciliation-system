@@ -1,10 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
+import { Public } from '@nestjs/authentication';
 import { HealthResponseDto } from '@app/shared';
 import { DownstreamHealthService } from './downstream-health.service';
 
 /**
  * Public probe that demonstrates import-service -> transaction-service HTTP calls.
  */
+@Public()
 @Controller('health')
 export class DownstreamHealthController {
   constructor(

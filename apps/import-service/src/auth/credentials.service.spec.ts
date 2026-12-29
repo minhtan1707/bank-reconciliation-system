@@ -8,15 +8,32 @@ const TEST_PASSWORD_HASHER_LOG_N = 10;
 
 describe('CredentialsService', () => {
   let credentialsService: CredentialsService;
+  let usersRepository: {
+    findCredentials: jest.Mock;
+    updatePasswordHash: jest.Mock;
+  };
+  let passwordHasher: PasswordHasher;
+  const seededUser: BackOfficeUser = {
+    id: 'user-1',
+    username: SEEDED_BACK_OFFICE_USER.username,
+  };
 
   beforeEach(async () => {
-    const passwordHasher: PasswordHasher = new PasswordHasher({
+    passwordHasher = new PasswordHasher({
       logN: TEST_PASSWORD_HASHER_LOG_N,
     });
-    const usersRepository: UsersRepository = new UsersRepository(passwordHasher);
-    await usersRepository.onModuleInit();
+    const passwordHash: string = await passwordHasher.hash(
+      SEEDED_BACK_OFFICE_USER.password,
+    );
+    usersRepository = {
+      findCredentials: jest.fn().mockResolvedValue({
+        user: seededUser,
+        passwordHash,
+      }),
+      updatePasswordHash: jest.fn(),
+    };
     credentialsService = new CredentialsService(
-      usersRepository,
+      usersRepository as unknown as UsersRepository,
       passwordHasher,
     );
   });
@@ -26,10 +43,7 @@ describe('CredentialsService', () => {
       SEEDED_BACK_OFFICE_USER.username,
       SEEDED_BACK_OFFICE_USER.password,
     );
-    expect(actualUser).toEqual({
-      id: SEEDED_BACK_OFFICE_USER.id,
-      username: SEEDED_BACK_OFFICE_USER.username,
-    });
+    expect(actualUser).toEqual(seededUser);
   });
 
   it('returns null when the password is wrong', async () => {
@@ -41,6 +55,7 @@ describe('CredentialsService', () => {
   });
 
   it('returns null when the username is unknown', async () => {
+    usersRepository.findCredentials.mockResolvedValue(null);
     const actualUser: BackOfficeUser | null = await credentialsService.verify(
       'missing-user',
       SEEDED_BACK_OFFICE_USER.password,

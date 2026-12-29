@@ -1,9 +1,11 @@
 import { Controller, Get } from '@nestjs/common';
+import { Public } from '@nestjs/authentication';
 import { HealthResponseDto, SERVICE_NAME } from '@app/shared';
 
 /**
  * Liveness endpoint for the import service.
  */
+@Public()
 @Controller('health')
 export class HealthController {
   /**

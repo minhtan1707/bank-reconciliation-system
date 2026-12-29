@@ -22,8 +22,8 @@ Create a storage feature with save/open operations. Start with a local disk adap
 - [x] Spec exists
 - [x] Feature is separate from session and import APIs
 - [x] Local run remains possible with disk storage
-- [ ] Fresh start creates the local storage directory with no sample files
-- [ ] Tests added after implementation
+- [x] Fresh start creates the local storage directory with no sample files
+- [x] Tests added after implementation
 
 ## Project Structure
 

@@ -1,7 +1,7 @@
 # Feature Specification: Transaction Import
 
 **Created**: 2026-12-28
-**Status**: Specified
+**Status**: Complete
 **Input**: Assignment - BE.pdf
 **Coverage ID**: `001-assignment-be`
 **Source file**: `Assignment - BE.pdf`

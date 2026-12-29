@@ -25,7 +25,8 @@ Planned persistence contract for streamed import batches.
       "occurred_at": "2020-03-21T10:20:11.000Z",
       "content": "Any text there",
       "amount": "100.000",
-      "type": "Deposit"
+      "type": "Deposit",
+      "source_row_number": 2
     }
   ]
 }

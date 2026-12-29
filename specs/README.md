@@ -32,11 +32,11 @@ Current intake index: [docs/requirements/README.md](../docs/requirements/README.
 | Folder | Purpose | Status |
 |--------|---------|--------|
 | `000-workspace-setup` | Local NestJS, Docker, skills, and spec system | Complete |
-| `001-transaction-import` | Excel/CSV import of 1M+ transactions | Specified, not implemented |
-| `002-inter-service-communication` | HTTP calls between import-service and transaction-service | Partially scaffolded; plan added |
-| `003-jwt-authorization` | Login and JWT required before import | In progress: T001 complete |
-| `004-import-session-management` | Bonus: return `import_id` immediately and process in background | Specified, not implemented |
-| `005-file-storage` | Bonus: save import files behind a storage feature for later S3/GCS | Specified, not implemented |
+| `001-transaction-import` | Excel/CSV import of 1M+ transactions | Complete |
+| `002-inter-service-communication` | HTTP calls between import-service and transaction-service | Complete |
+| `003-jwt-authorization` | Login and JWT required before import | Complete |
+| `004-import-session-management` | Bonus: return `import_id` immediately and process in background | Complete |
+| `005-file-storage` | Bonus: save import files behind a storage feature for later S3/GCS | Complete for local disk; S3/GCS later |
 
 ## Templates
 

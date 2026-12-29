@@ -1,60 +1,82 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
 import { PasswordHasher } from '@nestjs/authentication';
+import { Repository } from 'typeorm';
 import { BackOfficeUser } from './back-office-user';
 import { SEEDED_BACK_OFFICE_USER } from './seeded-back-office-user.constant';
 import { UserCredentials } from './user-credentials';
+import { UserEntity } from './user.entity';
 
 /**
- * In-memory back-office user store. The first implementation seeds one local account.
+ * PostgreSQL back-office user store. Seeds the local login account when empty.
  */
 @Injectable()
 export class UsersRepository implements OnModuleInit {
-  private readonly usersByUsername: Map<string, UserCredentials> = new Map();
-  private readonly usersById: Map<string, BackOfficeUser> = new Map();
-
-  constructor(private readonly passwordHasher: PasswordHasher) {}
+  constructor(
+    @InjectRepository(UserEntity)
+    private readonly usersRepository: Repository<UserEntity>,
+    private readonly passwordHasher: PasswordHasher,
+  ) {}
 
   /**
-   * Hashes and stores the seeded local back-office user.
+   * Creates the local back-office login account when the users table is empty.
    */
   async onModuleInit(): Promise<void> {
+    const userCount: number = await this.usersRepository.count();
+    if (userCount > 0) {
+      return;
+    }
     const passwordHash: string = await this.passwordHasher.hash(
       SEEDED_BACK_OFFICE_USER.password,
     );
-    const user: BackOfficeUser = {
-      id: SEEDED_BACK_OFFICE_USER.id,
-      username: SEEDED_BACK_OFFICE_USER.username,
-    };
-    this.saveCredentials({ user, passwordHash });
+    await this.usersRepository.save(
+      this.usersRepository.create({
+        username: SEEDED_BACK_OFFICE_USER.username,
+        passwordHash,
+      }),
+    );
   }
 
   /**
    * Loads credentials for password verification.
    */
-  findCredentials(username: string): UserCredentials | null {
-    return this.usersByUsername.get(username) ?? null;
+  async findCredentials(username: string): Promise<UserCredentials | null> {
+    const found: UserEntity | null = await this.usersRepository.findOne({
+      where: { username },
+    });
+    if (!found) {
+      return null;
+    }
+    return {
+      user: this.toBackOfficeUser(found),
+      passwordHash: found.passwordHash,
+    };
   }
 
   /**
    * Loads a user by id after a token is verified.
    */
-  findById(userId: string): BackOfficeUser | null {
-    return this.usersById.get(userId) ?? null;
+  async findById(userId: string): Promise<BackOfficeUser | null> {
+    const found: UserEntity | null = await this.usersRepository.findOne({
+      where: { id: userId },
+    });
+    if (!found) {
+      return null;
+    }
+    return this.toBackOfficeUser(found);
   }
 
   /**
    * Replaces the stored password hash after a successful login rehash.
    */
-  updatePasswordHash(userId: string, passwordHash: string): void {
-    const user: BackOfficeUser | undefined = this.usersById.get(userId);
-    if (!user) {
-      return;
-    }
-    this.saveCredentials({ user, passwordHash });
+  async updatePasswordHash(userId: string, passwordHash: string): Promise<void> {
+    await this.usersRepository.update({ id: userId }, { passwordHash });
   }
 
-  private saveCredentials(credentials: UserCredentials): void {
-    this.usersByUsername.set(credentials.user.username, credentials);
-    this.usersById.set(credentials.user.id, credentials.user);
+  private toBackOfficeUser(user: UserEntity): BackOfficeUser {
+    return {
+      id: user.id,
+      username: user.username,
+    };
   }
 }

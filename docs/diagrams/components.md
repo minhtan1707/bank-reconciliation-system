@@ -10,7 +10,7 @@ flowchart LR
 
   Client -->|HTTP login / import / status| Import
   Import -->|save and open upload| Storage
-  Import -->|HTTP health and later batch persist| Transaction
+  Import -->|HTTP health and batch persist| Transaction
   Transaction --> DB
   Import --> DB
 ```

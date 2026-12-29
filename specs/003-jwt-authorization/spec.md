@@ -1,7 +1,7 @@
 # Feature Specification: JWT Authorization
 
 **Created**: 2026-12-28
-**Status**: In progress
+**Status**: Complete
 **Input**: Assignment marks client authorization as optional. This project implements login + JWT as its own task, separate from transaction import.
 **Coverage ID**: `001-assignment-be`
 **Source file**: `Assignment - BE.pdf`

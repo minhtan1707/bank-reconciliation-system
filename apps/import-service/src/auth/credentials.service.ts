@@ -22,7 +22,7 @@ export class CredentialsService {
     password: string,
   ): Promise<BackOfficeUser | null> {
     const found: UserCredentials | null =
-      this.usersRepository.findCredentials(username);
+      await this.usersRepository.findCredentials(username);
     const isValid: boolean = await this.passwordHasher.verify(
       password,
       found?.passwordHash,
@@ -47,6 +47,6 @@ export class CredentialsService {
       return;
     }
     const nextHash: string = await this.passwordHasher.hash(input.password);
-    this.usersRepository.updatePasswordHash(input.userId, nextHash);
+    await this.usersRepository.updatePasswordHash(input.userId, nextHash);
   }
 }

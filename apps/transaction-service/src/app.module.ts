@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
+import { TransactionModule } from './transaction/transaction.module';
 
 /**
  * Root module for the transaction persistence API.
- * DatabaseModule is wired in a later session once PostgreSQL is required at boot.
  */
 @Module({
   imports: [
@@ -12,7 +13,9 @@ import { HealthModule } from './health/health.module';
       isGlobal: true,
       envFilePath: ['.env'],
     }),
+    DatabaseModule,
     HealthModule,
+    TransactionModule,
   ],
 })
 export class AppModule {}

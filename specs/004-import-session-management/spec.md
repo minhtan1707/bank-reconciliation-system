@@ -1,7 +1,7 @@
 # Feature Specification: Import Session Management
 
 **Created**: 2026-12-28
-**Status**: Specified
+**Status**: Complete
 **Priority**: Bonus, for later scaling
 **Input**: Client should receive an import session id immediately. Background work inserts rows. Later a message broker or cron job can replace the worker without changing the public API.
 **Coverage ID**: `001-assignment-be`

@@ -23,4 +23,4 @@ sequenceDiagram
 
 If a batch fails or a service restarts, the session row and saved file remain. The worker retries or resumes that `import_id`. The client keeps polling the same status API.
 
-The sequence above is the target design. Workspace setup currently implements health and downstream health only.
+The sequence above is the running import flow. Health and downstream health remain public probes.
