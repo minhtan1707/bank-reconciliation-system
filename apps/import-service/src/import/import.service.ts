@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import {
   IMPORT_SESSION_STATUS,
   ImportAcceptedResponseDto,
@@ -17,6 +17,7 @@ import { ImportWorkerService } from './import-worker.service';
  */
 @Injectable()
 export class ImportService {
+  private readonly logger: Logger = new Logger(ImportService.name);
   private readonly parser: ImportFileParser = new ImportFileParser();
 
   constructor(
@@ -42,6 +43,9 @@ export class ImportService {
       fileName: uploadedFile.originalname,
       storageKey,
     });
+    this.logger.log(
+      `Import ${importId} accepted: ${uploadedFile.originalname} (${uploadedFile.size} bytes)`,
+    );
     this.importWorkerService.start(importId);
     return {
       import_id: importId,
@@ -54,7 +58,12 @@ export class ImportService {
    * Returns the current session status for polling.
    */
   async getStatus(importId: string): Promise<ImportSessionResponseDto> {
-    return this.importSessionService.getByImportId(importId);
+    const session: ImportSessionResponseDto =
+      await this.importSessionService.getByImportId(importId);
+    this.logger.log(
+      `Import ${importId} status: ${session.status}, processed=${session.processed_count}, failed=${session.failed_count}`,
+    );
+    return session;
   }
 
   private requireSupportedFile(

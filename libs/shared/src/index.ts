@@ -11,4 +11,5 @@ export { HealthResponseDto } from './dto/health-response.dto';
 export { ImportAcceptedResponseDto } from './dto/import-accepted-response.dto';
 export { ImportSessionResponseDto } from './dto/import-session-response.dto';
 export { LoginResponseDto } from './dto/login-response.dto';
+export { logHttpRequest } from './logging/log-http-request.middleware';
 export { generateApiPath } from './utils/generate-api-path.util';

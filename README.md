@@ -19,7 +19,7 @@ Backend system for Bank ABC. The back office imports Excel or CSV transactions t
 ```text
 apps/import-service/          Public HTTP API, auth, file import orchestration
 apps/transaction-service/     Transaction persistence API and PostgreSQL access
-libs/shared/                  Shared constants, DTOs, and path helpers
+libs/shared/                  Shared constants, DTOs, logging, and path helpers
 specs/                        Constitution, templates, and feature specs
 docs/diagrams/                Component, infrastructure, and sequence diagrams
 samples/transactions.csv      Assignment sample CSV file
@@ -78,6 +78,8 @@ docker compose up -d postgres
 npm run start:dev:transaction-service
 npm run start:dev:import-service
 ```
+
+Each service logs its listening address and every HTTP request it handles. `import-service` also logs login outcomes and import progress, and `transaction-service` logs each batch it writes. Logs for the same import share its `import_id`.
 
 A fresh start, including a new Docker volume, creates the required SQL tables. Those tables start empty. Rows are created when the application runs or when tests execute.
 

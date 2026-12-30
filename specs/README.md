@@ -37,6 +37,7 @@ Current intake index: [docs/requirements/README.md](../docs/requirements/README.
 | `003-jwt-authorization` | Login and JWT required before import | Complete |
 | `004-import-session-management` | Bonus: return `import_id` immediately and process in background | Complete |
 | `005-file-storage` | Bonus: save import files behind a storage feature for later S3/GCS | Complete for local disk; S3/GCS later |
+| `006-service-logging` | Runtime logs for requests, imports, and persistence | Complete |
 
 ## Templates
 

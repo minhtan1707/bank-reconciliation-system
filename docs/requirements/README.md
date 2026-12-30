@@ -21,7 +21,8 @@ Do not rewrite an older coverage file to absorb the new PDF.
 | Coverage ID | Source file | Received | Project state when received | Insert after | Specs created | Implementation order | Status |
 |-------------|-------------|----------|-----------------------------|--------------|---------------|----------------------|--------|
 | `001-assignment-be` | `Assignment - BE.pdf` | 2026-12-28 | empty workspace | start of project | `000` to `005` | `000` -> `001` -> `002` -> `003` -> `004` -> `005` | Complete |
+| `002-service-logging` | `docs/requirements/002-service-logging/request.md` | 2026-12-30 | after `005-file-storage` | `005-file-storage` | `006` | `006` | Complete |
 
 ## Current intake
 
-Active coverage: [001-assignment-be](./001-assignment-be/coverage.md)
+Active coverage: [002-service-logging](./002-service-logging/coverage.md)

@@ -9,6 +9,8 @@ import { TransactionBatchClient } from './transaction-batch.client';
 import { ValidatedImportRow } from './validated-import-row';
 import { Readable } from 'node:stream';
 
+const MAX_INVALID_ROW_WARNINGS = 10;
+
 /**
  * Streams a saved import file and persists validated rows in the background.
  */
@@ -31,6 +33,7 @@ export class ImportWorkerService implements OnModuleInit {
     const sessions: ImportSessionEntity[] =
       await this.importSessionService.findRecoverable();
     sessions.forEach((session: ImportSessionEntity) => {
+      this.logger.log(`Recovering unfinished import ${session.importId}`);
       this.start(session.importId);
     });
   }
@@ -70,6 +73,9 @@ export class ImportWorkerService implements OnModuleInit {
   private async processSavedFile(importId: string): Promise<void> {
     const session: ImportSessionEntity =
       await this.importSessionService.getEntity(importId);
+    this.logger.log(
+      `Import ${importId} processing started: ${session.fileName}`,
+    );
     const stream: Readable = await this.fileStorage.open(session.storageKey);
     let processedCount = 0;
     let failedCount = 0;
@@ -78,6 +84,11 @@ export class ImportWorkerService implements OnModuleInit {
       const validated: ValidatedImportRow | null = this.validator.validate(row);
       if (!validated) {
         failedCount += 1;
+        this.warnInvalidRow({
+          importId,
+          sourceRowNumber: row.sourceRowNumber,
+          failedCount,
+        });
         continue;
       }
       batch.push(validated);
@@ -89,6 +100,9 @@ export class ImportWorkerService implements OnModuleInit {
           processedCount,
           failedCount,
         });
+        this.logger.log(
+          `Import ${importId} progress: processed=${processedCount}, failed=${failedCount}`,
+        );
       }
     }
     if (batch.length > 0) {
@@ -100,6 +114,22 @@ export class ImportWorkerService implements OnModuleInit {
       processedCount,
       failedCount,
     });
+    this.logger.log(
+      `Import ${importId} completed: processed=${processedCount}, failed=${failedCount}`,
+    );
+  }
+
+  private warnInvalidRow(input: {
+    readonly importId: string;
+    readonly sourceRowNumber: number;
+    readonly failedCount: number;
+  }): void {
+    if (input.failedCount > MAX_INVALID_ROW_WARNINGS) {
+      return;
+    }
+    this.logger.warn(
+      `Import ${input.importId} skipped invalid row ${input.sourceRowNumber}`,
+    );
   }
 
   private async flushBatch(

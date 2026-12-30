@@ -1,5 +1,9 @@
 import { HttpService } from '@nestjs/axios';
-import { Injectable, ServiceUnavailableException } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
   CreateTransactionsBatchResponseDto,
@@ -17,6 +21,8 @@ const INTERNAL_HTTP_RETRY_DELAY_MS = 500;
  */
 @Injectable()
 export class TransactionBatchClient {
+  private readonly logger: Logger = new Logger(TransactionBatchClient.name);
+
   constructor(
     private readonly httpService: HttpService,
     private readonly configService: ConfigService,
@@ -30,11 +36,22 @@ export class TransactionBatchClient {
     readonly rows: readonly ValidatedImportRow[];
   }): Promise<CreateTransactionsBatchResponseDto> {
     let lastError: unknown;
+    this.logger.log(
+      `Import ${input.importId}: sending ${input.rows.length} transactions to transaction-service`,
+    );
     for (let attempt = 1; attempt <= INTERNAL_HTTP_RETRY_COUNT; attempt += 1) {
       try {
-        return await this.postBatch(input);
+        const result: CreateTransactionsBatchResponseDto =
+          await this.postBatch(input);
+        this.logger.log(
+          `Import ${input.importId}: transaction-service accepted ${result.inserted_count} transactions`,
+        );
+        return result;
       } catch (err) {
         lastError = err;
+        this.logger.warn(
+          `Import ${input.importId}: batch attempt ${attempt}/${INTERNAL_HTTP_RETRY_COUNT} failed: ${err instanceof Error ? err.message : 'unknown error'}`,
+        );
         await this.waitBeforeRetry(attempt);
       }
     }

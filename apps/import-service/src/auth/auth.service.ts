@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { LoginResponseDto } from '@app/shared';
@@ -14,6 +14,8 @@ const TOKEN_TYPE_BEARER = 'Bearer';
  */
 @Injectable()
 export class AuthService {
+  private readonly logger: Logger = new Logger(AuthService.name);
+
   constructor(
     private readonly credentialsService: CredentialsService,
     private readonly jwtService: JwtService,
@@ -29,6 +31,7 @@ export class AuthService {
       input.password,
     );
     if (!user) {
+      this.logger.warn('Login failed: invalid username or password');
       throw new UnauthorizedException('Invalid username or password');
     }
     const expiresIn: number = this.getExpiresInSeconds();
@@ -36,6 +39,7 @@ export class AuthService {
       { sub: user.id, username: user.username },
       { expiresIn },
     );
+    this.logger.log(`Login succeeded for user ${user.username}`);
     return {
       access_token: accessToken,
       token_type: TOKEN_TYPE_BEARER,

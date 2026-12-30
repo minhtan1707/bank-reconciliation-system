@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateTransactionsBatchResponseDto } from '@app/shared';
 import { Repository } from 'typeorm';
@@ -11,6 +11,8 @@ import { TransactionEntity } from './transaction.entity';
  */
 @Injectable()
 export class TransactionService {
+  private readonly logger: Logger = new Logger(TransactionService.name);
+
   constructor(
     @InjectRepository(TransactionEntity)
     private readonly transactionsRepository: Repository<TransactionEntity>,
@@ -22,6 +24,9 @@ export class TransactionService {
   async createBatch(
     input: CreateTransactionsBatchDto,
   ): Promise<CreateTransactionsBatchResponseDto> {
+    this.logger.log(
+      `Import ${input.import_id}: received batch of ${input.transactions.length} transactions`,
+    );
     const rows: Array<Partial<TransactionEntity>> = input.transactions.map(
       (item: TransactionItemDto) => this.toEntity(input.import_id, item),
     );
@@ -32,6 +37,9 @@ export class TransactionService {
       .values(rows)
       .orIgnore()
       .execute();
+    this.logger.log(
+      `Import ${input.import_id}: wrote batch of ${rows.length} transactions to PostgreSQL`,
+    );
     return {
       import_id: input.import_id,
       inserted_count: insertResult.identifiers.length,
