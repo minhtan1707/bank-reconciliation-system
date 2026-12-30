@@ -9,6 +9,7 @@ alwaysApply: true
 - Continue from existing specs and incomplete tasks. Do not rebuild the workspace scaffold.
 - Each coverage file belongs to one source requirement file. New requirement files get a new coverage ID, received date, and insert-after point.
 - Implement NestJS backend work only. Frontend is out of scope.
+- After completing tasks, update `README.md` so it describes the current behavior, features, folder structure, and run steps.
 - After endpoint changes, update README CURL commands with full URL, headers, and payload.
 - Keep `docs/diagrams/` aligned with the two-service architecture.
 - External HTTP JSON uses snake_case. Internal TypeScript uses camelCase.
